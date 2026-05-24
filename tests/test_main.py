@@ -78,3 +78,16 @@ def test_format_toml(start: str, expected: str) -> None:
     )
     res = format_toml(dedent(start), settings)
     assert res == dedent(expected)
+
+
+def test_format_toml_empty() -> None:
+    settings = Settings(
+        column_width=120,
+        indent=4,
+        keep_full_version=True,
+        min_supported_python=(3, 7),
+        max_supported_python=(3, 8),
+    )
+    assert format_toml("", settings) == "\n"
+    assert format_toml("   ", settings) == "\n"
+    assert format_toml("\n", settings) == "\n"
